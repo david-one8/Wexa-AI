@@ -3,9 +3,6 @@
 **See what's under your dependency canopy.**
 A blast-radius explorer for the open-source supply chain, built on [CognoDB](https://console.cognodb.com).
 
-> **Demo:** _(hosted link)_ · **Recording:** _(link)_
-> Built for the Wexa AI take-home assignment.
-
 ---
 
 ## The problem
