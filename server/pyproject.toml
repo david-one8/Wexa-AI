@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
+
+[project]
+name = "understory-server"
+version = "1.0.0"
+description = "Understory — dependency blast-radius explorer backed by CognoDB"
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    # The official driver, per the assignment brief. Verified on 6.2.0 against
+    # the live c0 instance; 6.x negotiates down to the Bolt version CognoDB
+    # serves. Upper bound guards against a future major with breaking APIs.
+    "neo4j>=5.28,<7",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "structlog>=24.4",
+    "cachetools>=5.5",
+    "packaging>=24.2",          # semver range satisfaction lives in Python, not Cypher
+    "slowapi>=0.1.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.28",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "import-linter>=2.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app"]
+
+[[tool.mypy.overrides]]
+module = ["neo4j.*", "cachetools.*", "slowapi.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+markers = [
+    "integration: requires a live COGNODB_URI",
+]
+
+# ─── Layer direction is one-way: routers → services → repositories → db ───
+# Enforced in CI. See docs/Rules.md §2.1
+[tool.importlinter]
+root_package = "app"
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture"
+type = "layers"
+layers = [
+    "app.routers",
+    "app.services",
+    "app.repositories",
+    "app.db",
+]
+
+[[tool.importlinter.contracts]]
+name = "Only repositories and db may import the neo4j driver"
+type = "forbidden"
+source_modules = ["app.routers", "app.services"]
+forbidden_modules = ["neo4j"]
