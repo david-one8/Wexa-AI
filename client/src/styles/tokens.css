@@ -1,0 +1,190 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Understory — design tokens
+
+   THE SINGLE SOURCE OF VISUAL TRUTH.
+
+   No component contains a hex value, an rgb(), or an arbitrary px font
+   size. Everything reads from here. One file changes the entire product's
+   appearance and nothing else needs to know.
+
+   Enforced in CI:
+     grep -rE '#[0-9a-fA-F]{3,8}|rgb\(|hsl\(' src --exclude=tokens.css
+     → must return nothing.
+
+   See docs/Design.md and docs/Rules.md §4.1
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Neutrals ────────────────────────────────────────────────────────
+     A nine-step ramp, warmed almost imperceptibly toward blue at the dark
+     end so surfaces read as engineered rather than as a hole in an OLED
+     screen. Contrast against --ink-050 is noted where it carries text. */
+  --ink-000: #08080a;   /* page void, behind everything                  */
+  --ink-050: #0a0a0c;   /* app background                                */
+  --ink-100: #121215;   /* raised surface: panels, table headers         */
+  --ink-200: #16161a;   /* row hover                                     */
+  --ink-300: #1e1e23;   /* borders, dividers — the workhorse             */
+  --ink-400: #2a2a31;   /* strong border, focus track                    */
+  /* --ink-500 is NON-TEXT ONLY: tree connectors, axis lines, disabled
+     glyphs. At 1.97:1 on a panel it must never carry information. */
+  --ink-500: #45454f;
+  /* Ratios below are the WORST CASE across every surface these sit on,
+     including the selected-row tint (--accent-muted over --ink-100, which
+     blends to #271919 and is the lightest background in the system).
+     Verified with axe-core, not estimated — the original --ink-600 was
+     #6b6b78, which read as 4.6:1 by eye and measured 3.56:1.
+     The gap to --ink-700 is deliberately narrow: AA compliance outranks a
+     wider tertiary/secondary separation. */
+  --ink-600: #8a8a96;   /* tertiary text          —  4.97:1  AA          */
+  --ink-700: #9c9ca8;   /* secondary text, labels —  6.89:1  AA          */
+  --ink-800: #d4d4dc;   /* primary body text      — 12.69:1  AAA         */
+  --ink-900: #f2f2f5;   /* headings, emphasised numerals                 */
+
+  /* ─── Accent ──────────────────────────────────────────────────────────
+     Ember. Marks EXACTLY three things: the current selection, the primary
+     action on a screen, and the vulnerable node in a graph. Four ember
+     elements on one screen is a bug. Deliberately NOT in the severity
+     ramp — if the accent were also "critical", selecting a low-severity
+     row would make it look critical. 5.1:1 on --ink-050. */
+  --accent: #e8543f;
+  --accent-hover: #f26a56;
+  --accent-muted: #e8543f1a;    /* 10% — selected row background         */
+  --accent-border: #e8543f40;   /* 25% — selected row left rule          */
+  /* Text sitting ON the accent. White measures only 3.64:1 against ember
+     and fails AA; near-black reaches 5.44:1. Counter-intuitive, which is
+     why it is a token rather than a per-component judgement call. */
+  --on-accent: #0a0a0c;
+
+  /* ─── Severity ────────────────────────────────────────────────────────
+     The only other colour in the system. Appears nowhere except severity.
+     NEVER carried by hue alone — every use pairs it with a filled/hollow
+     dot glyph AND the word. See docs/Rules.md §4.3. */
+  --sev-critical: #f04438;
+  --sev-critical-bg: #f0443814;
+  --sev-high: #f79009;
+  --sev-high-bg: #f7900914;
+  --sev-moderate: #eaaa08;
+  --sev-moderate-bg: #eaaa0814;
+  --sev-low: #6c93c7;
+  --sev-low-bg: #6c93c714;
+  --sev-none: #3fb27f;          /* all-clear                             */
+  --sev-none-bg: #3fb27f14;
+
+  /* ─── Graph canvas ────────────────────────────────────────────────────
+     Brightness encodes importance: services near-white, deep transitive
+     versions recede. The eye lands on what matters without being told. */
+  --node-service: #e8e8ed;
+  --node-package: #8a8a96;
+  --node-version: #6e6e7a;
+  --node-vulnerable: #f04438;
+  --node-maintainer: #7fa8d9;
+  --node-license: #9b8acb;
+  --edge-default: #2a2a31;
+  --edge-highlight: #e8543f;
+
+  /* ─── Type families ───────────────────────────────────────────────────
+     Three families, three jobs. No family does two jobs.
+     Mono is for IDENTIFIERS ONLY — lodash@4.17.20 and 4.17.21 differ by
+     one character, and in a proportional face that difference is nearly
+     invisible. A correctness rule wearing typographic clothes. */
+  --font-display: 'Inter Tight Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-text: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ─── Type scale ──────────────────────────────────────────────────────
+     1.25 major third, truncated to eight steps. More steps means a
+     hierarchy nobody can perceive. */
+  --text-display: 2rem;      --leading-display: 2.25rem;
+  --text-h1: 1.5rem;         --leading-h1: 1.875rem;
+  --text-h2: 1.125rem;       --leading-h2: 1.5rem;
+  --text-h3: 0.9375rem;      --leading-h3: 1.25rem;
+  --text-body: 0.875rem;     --leading-body: 1.25rem;
+  --text-sm: 0.8125rem;      --leading-sm: 1.125rem;
+  --text-xs: 0.75rem;        --leading-xs: 1rem;
+  --text-label: 0.6875rem;   --leading-label: 0.875rem;
+  --text-mono: 0.8125rem;    --leading-mono: 1.125rem;
+  --text-mono-sm: 0.75rem;   --leading-mono-sm: 1rem;
+
+  --tracking-display: -0.02em;
+  --tracking-h1: -0.015em;
+  --tracking-h2: -0.01em;
+  --tracking-normal: 0;
+  --tracking-xs: 0.01em;
+  --tracking-label: 0.08em;   /* wide-tracked micro-caps: a structural
+                                 register borrowed from print data design.
+                                 You read these as scaffolding, not content. */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ─── Space ───────────────────────────────────────────────────────────
+     4px base. Every dimension is a multiple. Odd values are bugs. */
+  --space-1: 0.25rem;   /*  4px */
+  --space-2: 0.5rem;    /*  8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-8: 3rem;      /* 48px */
+  --space-12: 4.5rem;   /* 72px */
+
+  /* ─── Layout ──────────────────────────────────────────────────────────*/
+  --nav-height: 3.5rem;         /* 56px */
+  --content-max: 90rem;         /* 1440px */
+  --gutter: var(--space-6);
+  --row-height: 2.75rem;        /* 44px standard data row */
+  --row-height-compact: 2.25rem;
+  --row-height-tall: 3.5rem;
+  --rail-width: 23.75rem;       /* 380px right rail */
+
+  /* ─── Radius ──────────────────────────────────────────────────────────
+     Radius encodes how far something floats from the page. Data is sharp
+     and sits flat; overlays are soft and float. Uniform radius everywhere
+     is the most reliable visual signature of a generated interface. */
+  --radius-xs: 2px;    /* data surfaces: table cells, chips, code   */
+  --radius-sm: 4px;    /* controls: buttons, inputs, selects        */
+  --radius-md: 8px;    /* containers: panels, cards                 */
+  --radius-lg: 12px;   /* overlays: modal, palette, drawer          */
+  --radius-full: 999px;
+
+  /* ─── Elevation ───────────────────────────────────────────────────────
+     Depth is background step + border, not shadow. Shadows in a dark UI
+     read as smudges. Exactly ONE shadow token exists, so overlays can
+     detach from the page. */
+  --shadow-overlay: 0 16px 48px -12px rgb(0 0 0 / 0.72);
+
+  /* ─── Motion ──────────────────────────────────────────────────────────
+     Motion explains a change or it doesn't happen. Nothing loops. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-both: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-instant: 60ms;
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 280ms;
+
+  /* ─── Z-index ─────────────────────────────────────────────────────────*/
+  --z-nav: 100;
+  --z-statusbar: 90;
+  --z-drawer: 200;
+  --z-overlay: 300;
+  --z-toast: 400;
+}
+
+/* Light theme is not shipped — stated explicitly rather than left as an
+   accidental gap. A half-designed light theme is worse than a well-made
+   dark one. Because every colour above is token-referenced, adding a
+   [data-theme='light'] block here is a contained change requiring zero
+   component edits. The affordance is built; the theme is not.
+   See docs/Design.md §3.5. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0.01ms;
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-slow: 0.01ms;
+  }
+}
